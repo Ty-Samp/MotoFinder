@@ -1,0 +1,381 @@
+﻿@page "/BikeSearch3.0"
+
+
+<PageTitle>Bike Search 3.0</PageTitle>
+
+<MudText Typo="Typo.h3" GutterBottom="true">Bike Search 3.0</MudText>
+
+<MudTextField @bind-Value="Text" Label="Search Models Here" Variant="Variant.Text"></MudTextField>
+<MudButton Variant="Variant.Filled" Size="Size.Large" @onclick="search">Search</MudButton>
+
+<MudText Class="mb-10">@results</MudText>
+
+<MudIconButton Disabled=@Arrow1 Icon="@Icons.Material.Filled.ArrowBack" @onclick="BackArrow" />
+<MudButton Color="Color.Secondary" Disabled=@Button1 Variant="Variant.Filled" Size="Size.Large" @onclick="PicFind1">@model[Search1]</MudButton>
+<MudButton Color="Color.Secondary" Disabled=@Button2 Variant="Variant.Filled" Size="Size.Large" @onclick="PicFind2">@model[Search2]</MudButton>
+<MudButton Color="Color.Secondary" Disabled=@Button3 Variant="Variant.Filled" Size="Size.Large" @onclick="PicFind3">@model[Search3]</MudButton>
+<MudButton Color="Color.Secondary" Disabled=@Button4 Variant="Variant.Filled" Size="Size.Large" @onclick="PicFind4">@model[Search4]</MudButton>
+<MudIconButton Disabled=@Arrow2 Icon="@Icons.Material.Filled.ArrowForward" @onclick="FrontArrow" />
+
+<MudStack Row=true>
+	<MudImage Src=@Image1 Fluid="true" Width="600"></MudImage>
+	<MudStack>
+		<MudCard Class="d-flex justify-center py-8">
+			@title1
+		</MudCard>
+	</MudStack>
+</MudStack>
+
+
+@code {
+	string[] model = { "", "mt09", "R1", "z900", "zx10r", "cb1000r", "cbr1000rr", "Duke890", "Superduke 1390" };
+	public string Text { get; set; }
+	string TextLower;
+	string ModelLower;
+	string Image1 = "";
+	string results = "";
+	string title1 = "";
+	int Search1 = 0;
+	int Search2 = 0;
+	int Search3 = 0;
+	int Search4 = 0;
+	int Search5 = 0;
+	int Search6 = 0;
+	int Search7 = 0;
+	int SearchCount = 0;
+	int CharSpot = 100;
+	int ArrowCount = 0;
+	int Temp1;
+	int Temp2;
+	int Temp3;
+	bool Button1 = true;
+	bool Button2 = true;
+	bool Button3 = true;
+	bool Button4 = true;
+	bool Arrow1 = true;
+	bool Arrow2 = true;
+
+	private void search()
+	{
+		Search1 = 0; Search2 = 0; title1 = ""; SearchCount = 0; Image1 = ""; Button1 = true; Button2 = true; //Resets everything after a new search
+		Search3 = 0; Search4 = 0; Button3 = true; Button4 = true; Arrow1 = true; Arrow2 = true; Search5 = 0; Search6 = 0; Search7 = 0;
+		if (String.IsNullOrEmpty(Text)) { results = "Please Enter Somthing"; }//Makes sure text is entered in search bar
+		else
+		{
+			for (int i = 1; i <= 8; i++)//goes through all models
+			{
+				TextLower = Text.ToLower(); //Makes Not Cap sensitive
+				ModelLower = model[i].ToLower();
+				if (Text.Length <= model[i].Length)//makes sure entered text is smaller than compared model
+				{
+					for (int l = 0; l <= Text.Length - 1; l++)//goes through characters
+					{
+						CharSpot = 100;
+						for (int w = 0; w <= ModelLower.Length-1; w++)
+						{
+							if (TextLower[l] == ModelLower[w])//compares entered strings characters to each models characters
+							{
+								if (TextLower.Length == 1)//If Text is one letter makes any model with that letter an option
+								{
+									if (SearchCount == 6)//Allows multiple results to be displayed
+									{
+										Search7 = i;
+										SearchCount++;
+									}
+									if (SearchCount == 5)
+									{
+										Search6 = i;
+										SearchCount++;
+									}
+									if (SearchCount == 4)
+									{
+										Search5 = i;
+										SearchCount++;
+									}
+									if (SearchCount == 3)
+									{
+										Search4 = i;
+										SearchCount++;
+										Button4 = false;
+									}
+									if (SearchCount == 2)
+									{
+										Search3 = i;
+										SearchCount++;
+										Button3 = false;
+									}
+									if (SearchCount == 1)
+									{
+										Search2 = i;
+										SearchCount++;
+										Button2 = false;
+									}
+									if (SearchCount == 0)
+									{
+										Search1 = i;
+										SearchCount++;
+										Button1 = false;
+									}
+									l = TextLower.Length - 1;//moves on to next model
+									w = ModelLower.Length - 1;
+								}
+								if(l<TextLower.Length-1 && w < ModelLower.Length-1)//Checks if c
+								{
+									if (TextLower[l + 1] == ModelLower[w + 1])
+									{
+										if (TextLower.Length == 2)//If Text is two letters makes any model with those letters an option
+										{
+											if (SearchCount == 6)//Allows multiple results to be displayed
+											{
+												Search7 = i;
+												SearchCount++;
+											}
+											if (SearchCount == 5)
+											{
+												Search6 = i;
+												SearchCount++;
+											}
+											if (SearchCount == 4)
+											{
+												Search5 = i;
+												SearchCount++;
+												Arrow2 = false;
+											}
+											if (SearchCount == 3)
+											{
+												Search4 = i;
+												SearchCount++;
+												Button4 = false;
+											}
+											if (SearchCount == 2)
+											{
+												Search3 = i;
+												SearchCount++;
+												Button3 = false;
+											}
+											if (SearchCount == 1)
+											{
+												Search2 = i;
+												SearchCount++;
+												Button2 = false;
+											}
+											if (SearchCount == 0)
+											{
+												Search1 = i;
+												SearchCount++;
+												Button1 = false;
+											}
+											l = TextLower.Length - 1;//moves on to next model
+											w = ModelLower.Length - 1;
+										}
+										if (l < TextLower.Length-2 && w < ModelLower.Length - 2)//Makes Sure We can look 2 ahead
+										{
+											if (TextLower[l + 2] == ModelLower[w + 2])//Sees if 3 characters in a row are the same
+											{	
+												if (SearchCount == 6)//Allows multiple results to be displayed
+												{
+													Search7 = i;
+													SearchCount++;
+												}
+												if (SearchCount == 5)
+												{
+													Search6 = i;
+													SearchCount++;
+												}
+												if (SearchCount == 4)
+												{
+													Search5 = i;
+													SearchCount++;
+													Arrow2 = false;
+												}
+												if (SearchCount == 3)
+												{
+													Search4 = i;
+													SearchCount++;
+													Button4 = false;
+												}
+												if (SearchCount == 2)
+												{
+													Search3 = i;
+													SearchCount++;
+													Button3 = false;
+												}
+												if (SearchCount == 1)
+												{
+													Search2 = i;
+													SearchCount++;
+													Button2 = false;
+												}
+												if (SearchCount == 0)
+												{
+													Search1 = i;
+													SearchCount++;
+													Button1 = false;
+												}
+
+												l = TextLower.Length - 1;//moves on to next model
+												w = ModelLower.Length - 1;
+											}
+										}
+									}
+								}
+							}
+						}
+
+					}
+				}
+
+			}
+			if (Search1 == 0) results = "No Results";//debugging help (it doesnt help)
+			else results = "Results Found: " + SearchCount;
+			if (Search5 != 0) Arrow2 = false;
+		}
+
+	}
+
+	private void PicFind1()//First Models Button
+	{
+		if (Search1 != 0)
+		{
+			title1 = model[Search1];
+			Button1 = true;
+			if (Search2 != 0) Button2 = false;
+			if (Search3 != 0) Button3 = false;
+			if (Search4 != 0) Button4 = false;
+			if (Search1 == 1) { Image1 = "https://www.motorrad-bilder.at/slideshows/291/022649/2024_YAM_MT09DX_EU_BWM2_STU_005_03.jpg"; }
+			if (Search1 == 2) { Image1 = "https://www.mcnews.com.au/wp-content/uploads/2023/11/2024-Yamaha-YZF-R1-12.jpg"; }
+			if (Search1 == 3) { Image1 = "https://cdn.dealerspike.com/imglib/v1/800x600/imglib/trimsdb/19786751-9964371-122367441.jpg"; }
+			if (Search1 == 4) { Image1 = "https://content2.kawasaki.com/ContentStorage/KMC/Products/9330/854af761-dfdb-4e7c-816b-e551f6ff3633.png?w=767"; }
+			if (Search1 == 5) { Image1 = "https://cdn.dealerspike.com/imglib/v1/800x600/imglib/Assets/Inventory/A4/3B/A43B5E65-050C-4BCD-9231-A54BDB1FC848.jpg"; }
+			if (Search1 == 6) { Image1 = "https://www.slashgear.com/img/gallery/honda-cbr1000rr-r-fireblade-sp-review-turns-every-road-into-a-track/l-intro-1695055262.jpg"; }
+			if (Search1 == 7) { Image1 = "https://www.cycleworld.com/resizer/G1kumn-95Ds0ekSrmtszNe1L6Qw=/arc-photo-octane/arc3-prod/public/43HITIBKPZHBBGZWCWSE2AD2XQ.jpg"; }
+			if (Search1 == 8) { Image1 = "https://cdn.dealerspike.com/imglib/v1/800x600/imglib/trimsdb/21919371-10608351-132773551.jpg"; }
+		}
+	}
+	private void PicFind2()//Second Models Button
+	{
+		if (Search2 != 0)
+		{
+			title1 = model[Search2];
+			Button1 = false;
+			Button2 = true;
+			if (Search3 != 0) Button3 = false;
+			if (Search4 != 0) Button4 = false;
+			if (Search2 == 1) { Image1 = "https://www.motorrad-bilder.at/slideshows/291/022649/2024_YAM_MT09DX_EU_BWM2_STU_005_03.jpg"; }
+			if (Search2 == 2) { Image1 = "https://www.mcnews.com.au/wp-content/uploads/2023/11/2024-Yamaha-YZF-R1-12.jpg"; }
+			if (Search2 == 3) { Image1 = "https://cdn.dealerspike.com/imglib/v1/800x600/imglib/trimsdb/19786751-9964371-122367441.jpg"; }
+			if (Search2 == 4) { Image1 = "https://content2.kawasaki.com/ContentStorage/KMC/Products/9330/854af761-dfdb-4e7c-816b-e551f6ff3633.png?w=767"; }
+			if (Search2 == 5) { Image1 = "https://cdn.dealerspike.com/imglib/v1/800x600/imglib/Assets/Inventory/A4/3B/A43B5E65-050C-4BCD-9231-A54BDB1FC848.jpg"; }
+			if (Search2 == 6) { Image1 = "https://www.slashgear.com/img/gallery/honda-cbr1000rr-r-fireblade-sp-review-turns-every-road-into-a-track/l-intro-1695055262.jpg"; }
+			if (Search2 == 7) { Image1 = "https://www.cycleworld.com/resizer/G1kumn-95Ds0ekSrmtszNe1L6Qw=/arc-photo-octane/arc3-prod/public/43HITIBKPZHBBGZWCWSE2AD2XQ.jpg"; }
+			if (Search2 == 8) { Image1 = "https://cdn.dealerspike.com/imglib/v1/800x600/imglib/trimsdb/21919371-10608351-132773551.jpg"; }
+		}
+	}
+	private void PicFind3()//3rd Models Button
+	{
+		if (Search3 != 0)
+		{
+			title1 = model[Search3];
+			Button1 = false;
+			Button2 = false;
+			Button3 = true;
+			if (Search4 != 0) Button4 = false;
+			if (Search3 == 1) { Image1 = "https://www.motorrad-bilder.at/slideshows/291/022649/2024_YAM_MT09DX_EU_BWM2_STU_005_03.jpg"; }
+			if (Search3 == 2) { Image1 = "https://www.mcnews.com.au/wp-content/uploads/2023/11/2024-Yamaha-YZF-R1-12.jpg"; }
+			if (Search3 == 3) { Image1 = "https://cdn.dealerspike.com/imglib/v1/800x600/imglib/trimsdb/19786751-9964371-122367441.jpg"; }
+			if (Search3 == 4) { Image1 = "https://content2.kawasaki.com/ContentStorage/KMC/Products/9330/854af761-dfdb-4e7c-816b-e551f6ff3633.png?w=767"; }
+			if (Search3 == 5) { Image1 = "https://cdn.dealerspike.com/imglib/v1/800x600/imglib/Assets/Inventory/A4/3B/A43B5E65-050C-4BCD-9231-A54BDB1FC848.jpg"; }
+			if (Search3 == 6) { Image1 = "https://www.slashgear.com/img/gallery/honda-cbr1000rr-r-fireblade-sp-review-turns-every-road-into-a-track/l-intro-1695055262.jpg"; }
+			if (Search3 == 7) { Image1 = "https://www.cycleworld.com/resizer/G1kumn-95Ds0ekSrmtszNe1L6Qw=/arc-photo-octane/arc3-prod/public/43HITIBKPZHBBGZWCWSE2AD2XQ.jpg"; }
+			if (Search3 == 8) { Image1 = "https://cdn.dealerspike.com/imglib/v1/800x600/imglib/trimsdb/21919371-10608351-132773551.jpg"; }
+		}
+	}
+	private void PicFind4()//4th Models Button
+	{
+		if (Search4 != 0)
+		{
+			title1 = model[Search4];
+			Button1 = false;
+			Button2 = false;
+			Button3 = false;
+			Button4 = true;
+			if (Search4 == 1) { Image1 = "https://www.motorrad-bilder.at/slideshows/291/022649/2024_YAM_MT09DX_EU_BWM2_STU_005_03.jpg"; }
+			if (Search4 == 2) { Image1 = "https://www.mcnews.com.au/wp-content/uploads/2023/11/2024-Yamaha-YZF-R1-12.jpg"; }
+			if (Search4 == 3) { Image1 = "https://cdn.dealerspike.com/imglib/v1/800x600/imglib/trimsdb/19786751-9964371-122367441.jpg"; }
+			if (Search4 == 4) { Image1 = "https://content2.kawasaki.com/ContentStorage/KMC/Products/9330/854af761-dfdb-4e7c-816b-e551f6ff3633.png?w=767"; }
+			if (Search4 == 5) { Image1 = "https://cdn.dealerspike.com/imglib/v1/800x600/imglib/Assets/Inventory/A4/3B/A43B5E65-050C-4BCD-9231-A54BDB1FC848.jpg"; }
+			if (Search4 == 6) { Image1 = "https://www.slashgear.com/img/gallery/honda-cbr1000rr-r-fireblade-sp-review-turns-every-road-into-a-track/l-intro-1695055262.jpg"; }
+			if (Search4 == 7) { Image1 = "https://www.cycleworld.com/resizer/G1kumn-95Ds0ekSrmtszNe1L6Qw=/arc-photo-octane/arc3-prod/public/43HITIBKPZHBBGZWCWSE2AD2XQ.jpg"; }
+			if (Search4 == 8) { Image1 = "https://cdn.dealerspike.com/imglib/v1/800x600/imglib/trimsdb/21919371-10608351-132773551.jpg"; }
+		}
+	}
+	private void FrontArrow()
+	{
+		if (ArrowCount == 2)
+		{
+			Search1 = Search2;
+			Search2 = Search3;
+			Search3 = Search4;
+			Search4 = Search7;
+			Arrow2 = true;
+			ArrowCount++;
+		}
+		if (ArrowCount == 1)
+		{
+			Search1 = Search2;
+			Search2 = Search3;
+			Search3 = Search4;
+			Search4 = Search6;
+			if (Search7 == 0) Arrow2 = true;
+			ArrowCount++;
+		}
+		if (ArrowCount == 0)
+		{
+			Temp1 = Search1;
+			Temp2 = Search2;
+			Temp3 = Search3;
+			Search1 = Search2;
+			Search2 = Search3;
+			Search3 = Search4;
+			Search4 = Search5;
+			if (Search6 == 0) Arrow2 = true;
+			Arrow1 = false;
+			ArrowCount++;
+		}
+		title1 = ""; Image1 = ""; Button1 = false; Button2 = false; Button3 = false; Button4 = false;
+	}
+	private void BackArrow()
+	{
+		if (ArrowCount == 1)
+		{
+			Search4 = Search3;
+			Search3 = Search2;
+			Search2 = Search1;
+			Search1 = Temp1;
+			ArrowCount--;
+			Arrow1 = true;
+			Arrow2 = false;
+		}
+		if (ArrowCount == 2)
+		{
+			Search4 = Search3;
+			Search3 = Search2;
+			Search2 = Search1;
+			Search1 = Temp2;
+			ArrowCount--;
+			Arrow1 = false;
+			Arrow2 = false;
+		}
+		if (ArrowCount == 3)
+		{
+			Search4 = Search3;
+			Search3 = Search2;
+			Search2 = Search1;
+			Search1 = Temp3;
+			ArrowCount--;
+			Arrow1 = false;
+			Arrow2 = false;
+		}
+		title1 = ""; Image1 = ""; Button1 = false; Button2 = false; Button3 = false; Button4 = false;
+	}
+}

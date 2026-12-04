@@ -1,0 +1,64 @@
+﻿@using System.Globalization
+@inject IDialogService DialogService
+
+@namespace MyApplication.Components.Misc
+
+<MudCard Style="max-width:800px;">
+    <MudCard>
+        <img src="@bike.ImageLink"
+        style="height:500px; width:100%; object-fit:contain; display:block;" />
+    </MudCard>
+
+    <MudCardContent>
+        <MudText Typo="Typo.h5" GutterBottom="true">@bike.Make @bike.Model</MudText>
+        <MudGrid>
+            <MudItem xs="6">
+                <MudText>MSRP: <b>@((bike.MSRP).ToString("C0", CultureInfo.GetCultureInfo("en-US")))</b></MudText>
+            </MudItem>
+            <MudItem xs="6">
+                <MudText>Top Speed: <b>@bike.TopSpeed mph</b></MudText>
+            </MudItem>
+            <MudItem xs="6">
+                <MudText>Horsepower: <b>@bike.HorsePower hp</b></MudText>
+            </MudItem>
+            <MudItem xs="6">
+                <MudText>Torque: <b>@bike.Torque ft lbs</b></MudText>
+            </MudItem>
+            <MudItem xs="6">
+                <MudText>MPG: <b>@bike.AvgMPG</b></MudText>
+            </MudItem>
+            <MudItem xs="6">
+                <MudText>Seat Height: <b>@bike.SeatHeight in</b></MudText>
+            </MudItem>
+            <MudItem xs="6">
+                <MudText>Weight: <b>@bike.Weight lbs</b></MudText>
+            </MudItem>
+            <MudItem xs="6">
+                <MudText>Fuel Capacity: <b>@bike.FuelCap g</b></MudText>
+            </MudItem>
+            <MudItem xs="6">
+                <MudText>CC's: <b>@bike.CC</b></MudText>
+            </MudItem>
+            <MudItem xs="6">
+                <MudText>Cylinders: <b>@bike.Cylinders</b></MudText>
+            </MudItem>
+            <MudItem xs="6">
+                <MudText>Comfort: <b>@bike.Comfort/5</b></MudText>
+            </MudItem>
+            <MudItem xs="6">
+                <MudText>Practicality: <b>@bike.Practicality/5</b></MudText>
+            </MudItem>
+            <MudItem xs="6">
+                <MudText>Reliability: <b>@bike.Reliability/5</b></MudText>
+            </MudItem>
+            <MudItem xs="6">
+                <MudText>Electronics: <b>@bike.Electronics/5</b></MudText>
+            </MudItem>
+        </MudGrid>
+    </MudCardContent>
+</MudCard>
+
+@code {
+    [Parameter]
+    public BikeData.Motorcycle bike { get; set; }
+}

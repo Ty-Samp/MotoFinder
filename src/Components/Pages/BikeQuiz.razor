@@ -1,0 +1,610 @@
+@page "/"
+@using MyApplication.Components.Misc
+
+<PageTitle>Bike Quiz</PageTitle>
+
+<MudText Typo="Typo.h2" GutterBottom="true">Find Your Bike!</MudText>
+<MudText Class="mb">Answer the following questions to begin your 2 wheeled journey</MudText>
+<MudText Class="mb-10">Use a 1-5 scale of importance to show where your priorities are</MudText>
+
+<MudText Class="mb-10"> </MudText>
+
+<MudStack Row="true">
+    <MudText Typo="Typo.h4" GutterBottom="true">Body Style</MudText>
+    <MudTooltip Text="Learn More">
+        <MudIconButton Icon="@Icons.Material.Filled.Info" OnClick="() => LearnMore()" />
+    </MudTooltip>
+</MudStack>
+
+<MudCheckBox @bind-Value="_isDualSport" Label="Dual Sport" />
+<MudCheckBox @bind-Value="_isCruiser" Label="Cruiser" />
+<MudCheckBox @bind-Value="_isNaked" Label="Naked" />
+<MudCheckBox @bind-Value="_isSport" Label="Sport" />
+<MudCheckBox @bind-Value="_isAdventure" Label="Adventure" />
+
+<MudText Class="mb-10"> </MudText>
+
+<MudText Typo="Typo.h4" GutterBottom="true">Comfortability</MudText>
+<MudText Typo="Typo.h4" GutterBottom="true">@num1/5</MudText>
+<MudButton Variant="Variant.Filled" @onclick="() => num1 = 1">1</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num1 = 2">2</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num1 = 3">3</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num1 = 4">4</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num1 = 5">5</MudButton>
+
+<MudText Class="mb-10"> </MudText>
+
+<MudText Typo="Typo.h4" Class="mb+10" GutterBottom="true">Good Looks</MudText>
+<MudText Typo="Typo.h4" GutterBottom="true">@num2/5</MudText>
+<MudButton Variant="Variant.Filled" @onclick="() => num2 = 1">1</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num2 = 2">2</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num2 = 3">3</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num2 = 4">4</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num2 = 5">5</MudButton>
+
+<MudText Class="mb-10"> </MudText>
+
+<MudText Typo="Typo.h4" GutterBottom="true">Speed</MudText>
+<MudText Typo="Typo.h4" GutterBottom="true">@num3/5</MudText>
+<MudButton Variant="Variant.Filled" @onclick="() => num3 = 1">1</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num3 = 2">2</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num3 = 3">3</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num3 = 4">4</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num3 = 5">5</MudButton>
+
+<MudText Class="mb-10"> </MudText>
+
+<MudText Typo="Typo.h4" GutterBottom="true">Practicality</MudText>
+<MudText Typo="Typo.h4" GutterBottom="true">@num4/5</MudText>
+<MudButton Variant="Variant.Filled" @onclick="() => num4 = 1">1</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num4 = 2">2</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num4 = 3">3</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num4 = 4">4</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num4 = 5">5</MudButton>
+
+<MudText Class="mb-10"> </MudText>
+
+<MudText Typo="Typo.h4" GutterBottom="true">Reliability</MudText>
+<MudText Typo="Typo.h4" GutterBottom="true">@num5/5</MudText>
+<MudButton Variant="Variant.Filled" @onclick="() => num5 = 1">1</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num5 = 2">2</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num5 = 3">3</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num5 = 4">4</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num5 = 5">5</MudButton>
+
+<MudText Class="mb-10"> </MudText>
+
+<MudText Typo="Typo.h4" GutterBottom="true">Budget Friendly</MudText>
+<MudText Typo="Typo.h4" GutterBottom="true">@num6/5</MudText>
+<MudButton Variant="Variant.Filled" @onclick="() => num6 = 1">1</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num6 = 2">2</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num6 = 3">3</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num6 = 4">4</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num6 = 5">5</MudButton>
+
+<MudText Class="mb-20"> </MudText>
+
+<MudText Typo="Typo.h4" GutterBottom="true">Enter Your Height</MudText>
+<MudPaper Width="50%">
+    <MudStack Row="true">
+        <MudSelect T="int" Label="Ft" @bind-Value="num7">
+            <MudSelectItem Value=4>4</MudSelectItem>
+            <MudSelectItem Value=5>5</MudSelectItem>
+            <MudSelectItem Value=6>6</MudSelectItem>
+            <MudSelectItem Value=7>7</MudSelectItem>
+        </MudSelect>
+        <MudSelect T="int" Label="In" @bind-Value="num8">
+            <MudSelectItem Value=0>0</MudSelectItem>
+            <MudSelectItem Value=1>1</MudSelectItem>
+            <MudSelectItem Value=2>2</MudSelectItem>
+            <MudSelectItem Value=3>3</MudSelectItem>
+            <MudSelectItem Value=4>4</MudSelectItem>
+            <MudSelectItem Value=5>5</MudSelectItem>
+            <MudSelectItem Value=6>6</MudSelectItem>
+            <MudSelectItem Value=7>7</MudSelectItem>
+            <MudSelectItem Value=8>8</MudSelectItem>
+            <MudSelectItem Value=9>9</MudSelectItem>
+            <MudSelectItem Value=10>10</MudSelectItem>
+            <MudSelectItem Value=11>11</MudSelectItem>
+        </MudSelect>
+    </MudStack>
+</MudPaper>
+
+<MudText Class="mb-20"> </MudText>
+
+<MudText Typo="Typo.h4" GutterBottom="true">Years Riding</MudText>
+<MudText Typo="Typo.h4" GutterBottom="true">
+    @num9@if (num9 == 3)
+    {
+        <text>+</text>
+    } Year(s)
+</MudText>
+<MudButton Variant="Variant.Filled" @onclick="() => num9 = 0">0</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num9 = 1">1</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num9 = 2">2</MudButton>
+<MudButton Variant="Variant.Filled" @onclick="() => num9 = 3">3+</MudButton>
+
+<MudText Class="mb-20"> </MudText>
+
+<div style="width: 50%;">
+    <MudText Typo="Typo.h4" GutterBottom="true">
+        Minimum Bikes Found: @MinCount
+    </MudText>
+    <MudSlider TickMarks="true" Color="Color.Info" Step="1" Min="1" Max="10" @bind-Value="@MinCount" />
+</div>
+
+
+
+
+<MudText Class="mb-10"> </MudText>
+
+<MudButton Size="Size.Large" Color="Color.Secondary" Variant="Variant.Filled" @onclick="done">
+    Done
+</MudButton>
+
+@if (IsQuizDone == false)
+{
+    <MudText Color="Color.Error">--Finish Quiz First</MudText>
+}
+
+
+<MudText Class="mb-10"> </MudText>
+
+@if (IsQuizDone == true)
+{
+    if (bikelist.Count == 0)
+    {
+        <MudText Typo="Typo.h4" GutterBottom="true">Sorry No Bikes Match This Description</MudText>
+    }
+    else
+    {
+        @foreach (BikeData.Motorcycle bike in bikelist)
+        {
+            <MudStack Row=true >
+                <MudText Typo="Typo.h4">@GiveRank()# @bike.Make @bike.Model</MudText>
+                <MudTooltip Text="Inspect">
+                    <MudIconButton Icon="@Icons.Material.Filled.Search" OnClick="() => Inspect(bike)" />
+                </MudTooltip>
+                <MudTooltip Text="Favorite">
+                    <MudToggleIconButton Toggled="@bike.Favorite"
+                    Color="Color.Warning"
+                    Icon="@Icons.Material.Filled.StarOutline"
+                    ToggledIcon="@Icons.Material.Filled.Star"
+                    @onclick="@(async (args) => 
+                        {
+                            bikeData.ToggleFav(bike);
+                            Snackbar.Add($"{bike.Model} {(bike.Favorite ? "added to favorites" : "removed from favorites")}", Severity.Info);
+                            await InvokeAsync(StateHasChanged);
+                        })" />
+                </MudTooltip>
+            </MudStack>
+            <MudImage Src="@bike.ImageLink" Fluid="true" Width=600/>
+            <MudGrid>
+                <MudItem xs="3">
+                    <MudPaper Class="d-flex flex-column align-center justify-center mud-width-full py-8">
+                        <div class="mb-1">Top Speed</div>
+                        <div>@bike.TopSpeed mph</div>
+                    </MudPaper>
+                </MudItem>
+                <MudItem xs="3">
+                    <MudPaper Class="d-flex flex-column align-center justify-center mud-width-full py-8">
+                        <div class="mb-1">Price</div>
+                        <div>@((bike.MSRP).ToString("C0", CultureInfo.GetCultureInfo("en-US")))</div>
+                    </MudPaper>
+                </MudItem>
+                <MudItem xs="3">
+                    <MudPaper Class="d-flex flex-column align-center justify-center mud-width-full py-8">
+                        <div class="mb-1">Horsepower</div>
+                        <div>@bike.HorsePower</div>
+                    </MudPaper>
+                </MudItem>
+                <MudItem xs="3">
+                    <MudPaper Class="d-flex flex-column align-center justify-center mud-width-full py-8">
+                        <div class="mb-1">Torque</div>
+                        <div>@bike.Torque ftlbs</div>
+                    </MudPaper>
+                </MudItem>
+            </MudGrid>
+        }
+        Rank = 0;
+    }
+}
+
+
+
+
+
+@code {
+    public int num1 = 0;
+    public int num2 = 0;
+    public int num3 = 0;
+    public int num4 = 0;
+    public int num5 = 0;
+    public int num6 = 0;
+    public int num7 = 0;
+    public int num8 = 0;
+    public int num9 = 0;
+    private int MinCount = 1;
+    private bool _isDualSport = false;
+    private bool _isCruiser = false;
+    private bool _isNaked = false;
+    private bool _isSport = false;
+    private bool _isAdventure = false;
+
+    public int Rank;
+    public bool ?IsQuizDone=null;
+
+    private IReadOnlyList<BikeData.Motorcycle> allBikes;
+    private List<BikeData.Motorcycle> bikelist = new();
+
+    protected override void OnInitialized()
+    {
+        try
+        {
+            allBikes = bikeData.ReadAllBikes().AsReadOnly();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Exception reading bikes: {ex.Message}", Severity.Error);
+        }
+        Reset();
+    }
+
+    private void Reset()
+    {
+        bikelist = allBikes.ToList();
+        Rank = 0;
+    }
+
+    private void done()
+    {
+        try
+        {
+            if (num1 != 0 && num2 != 0 && num3 != 0 && num4 != 0 &&
+                num5 != 0 && num6 != 0 && num7 != 0 && BodyStyleCheck() == true)
+            {
+                Reset();
+                FilterAll();
+                BikeCountCheck();
+                IsQuizDone = true;
+                SetPriority();
+                Snackbar.Add($"{bikelist.Count} Bike(s) Found ", Severity.Success);
+            }
+            else
+            {
+                IsQuizDone = false;
+                Snackbar.Add("Please complete all quiz fields before submitting.", Severity.Error);
+            }
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Exception in done(): {ex.Message}", Severity.Error);
+        }
+    }
+
+
+    private async Task Inspect(BikeData.Motorcycle Bike)
+    {
+        var parameters = new DialogParameters
+        {
+            { "bike", Bike }
+        };
+
+        var options = new DialogOptions
+            {
+                MaxWidth = MaxWidth.Medium,
+                FullWidth = true,
+                CloseButton = true
+            };
+
+        var dialog = await Dialog.ShowAsync<Inspect>("Inspect", parameters, options);
+        var result = await dialog.Result;
+
+        if (result.Canceled)
+        {
+            IsQuizDone = true;
+            Rank = 0;
+        }
+    }
+
+    private async Task LearnMore()
+    {
+
+        var options = new DialogOptions
+            {
+                MaxWidth = MaxWidth.Medium,
+                FullWidth = true,
+                CloseButton = true
+            };
+
+        var dialog = await Dialog.ShowAsync<LearnMore>("Body Styles", options);
+    }
+
+    private void ComfortFilter(int num)
+    {
+        for (int i = bikelist.Count - 1; i >= 0; i--)
+        {
+            if ((bikelist[i].Comfort) < num - 1)
+                bikelist.RemoveAt(i);
+        }
+    }
+
+    private void LooksFilter(int num)
+    {
+        for (int i = bikelist.Count - 1; i >= 0; i--)
+        {
+            if ((bikelist[i].Looks) <= (num - 1) * 2)
+                bikelist.RemoveAt(i);
+        }
+    }
+
+    private void SpeedFilter(int num)
+    {
+        for (int i = bikelist.Count - 1; i >= 0; i--)
+        {
+            if (num == 2)
+            {
+                if ((bikelist[i].TopSpeed) <= 110)
+                    bikelist.RemoveAt(i);
+            }
+            if (num == 3)
+            {
+                if ((bikelist[i].TopSpeed) <= 120)
+                    bikelist.RemoveAt(i);
+            }
+            if (num == 4)
+            {
+                if ((bikelist[i].TopSpeed) <= 150)
+                    bikelist.RemoveAt(i);
+            }
+            if (num == 5)
+            {
+                if ((bikelist[i].TopSpeed) <= 180)
+                    bikelist.RemoveAt(i);
+            }
+        }
+    }
+
+    private void PracticalFilter(int num)
+    {
+        for (int i = bikelist.Count - 1; i >= 0; i--)
+        {
+            if ((bikelist[i].Practicality) < num - 1)
+                bikelist.RemoveAt(i);
+        }
+    }
+
+    private void ReliableFilter(int num)
+    {
+        for (int i = bikelist.Count - 1; i >= 0; i--)
+        {
+            if ((bikelist[i].Reliability) < num)
+                bikelist.RemoveAt(i);
+        }
+    }
+
+    private void BudgetFilter(int num)
+    {
+        for (int i = bikelist.Count - 1; i >= 0; i--)
+        {
+            if (num == 2)
+            {
+                if ((bikelist[i].MSRP) >= 20000)
+                    bikelist.RemoveAt(i);
+            }
+            if (num == 3)
+            {
+                if ((bikelist[i].MSRP) >= 15000)
+                    bikelist.RemoveAt(i);
+            }
+            if (num == 4)
+            {
+                if ((bikelist[i].MSRP) >= 10000)
+                    bikelist.RemoveAt(i);
+            }
+            if (num == 5)
+            {
+                if ((bikelist[i].MSRP) >= 7000)
+                    bikelist.RemoveAt(i);
+            }
+        }
+    }
+
+    private void HeightFilter(int num)
+    {
+        double limit;
+
+        if (num < 56)
+            limit = 36 + num9 * 0.7;
+        else if (num < 58)
+            limit = 38 + num9 * 0.7;
+        else if (num < 60)
+            limit = 41 + num9 * 0.7;
+        else if (num < 62)
+            limit = 42 + num9 * 0.7;
+        else if (num < 64)
+            limit = 44 + num9 * 0.7;
+        else if (num < 66)
+            limit = 46 + num9 * 0.7;
+        else
+            limit = double.MaxValue;
+
+        for (int i = bikelist.Count - 1; i >= 0; i--)
+        {
+            if (bikelist[i] != null && bikelist[i].Dificulty > limit)
+            {
+                bikelist.RemoveAt(i);
+            }
+        }
+    }
+
+
+    private void CategoryFilter()
+    {
+        if (_isDualSport == false)
+            for (int i = bikelist.Count - 1; i >= 0; i--)
+            {
+                if (bikelist[i].Category == 1) bikelist.RemoveAt(i);
+
+            }
+        if (_isCruiser == false)
+            for (int i = bikelist.Count - 1; i >= 0; i--)
+            {
+                if (bikelist[i].Category == 2) bikelist.RemoveAt(i);
+
+            }
+        if (_isNaked == false)
+            for (int i = bikelist.Count - 1; i >= 0; i--)
+            {
+                if (bikelist[i].Category == 3) bikelist.RemoveAt(i);
+
+            }
+        if (_isSport == false)
+            for (int i = bikelist.Count - 1; i >= 0; i--)
+            {
+                if (bikelist[i].Category == 4) bikelist.RemoveAt(i);
+
+            }
+        if (_isAdventure == false)
+            for (int i = bikelist.Count - 1; i >= 0; i--)
+            {
+                if (bikelist[i].Category == 5) bikelist.RemoveAt(i);
+
+            }
+    }
+
+    private void ExpFilter(int num)
+    {
+        for (int i = bikelist.Count - 1; i >= 0; i--)
+        {
+            if (num == 0)
+            {
+                if ((bikelist[i].TopSpeed) >= 135 || ((bikelist[i].Model) == "Gsx 8s") || (bikelist[i].Weight) > 600 || ((bikelist[i].Torque) >= 50 && (bikelist[i].Weight < 360)))
+                    bikelist.RemoveAt(i);
+            }
+            if (num == 1)
+            {
+                if ((bikelist[i].TopSpeed) >= 150)
+                    bikelist.RemoveAt(i);
+            }
+            if (num == 2)
+            {
+                if ((bikelist[i].TopSpeed) >= 180)
+                    bikelist.RemoveAt(i);
+            }
+        }
+    }
+
+    private void SetPriority()
+    {
+        int[] values = { num1, num2, num3, num4, num5, num6 };
+        int priorityCount = 0;
+        for (int i = 0; i < 6; i++)
+        {
+            if (values.Max() == values[i]) priorityCount++;
+        }
+        if (priorityCount == 1)
+        {
+            if (values.Max() == num1) bikelist = bikelist.OrderByDescending(b => (b.Comfort)).ToList();
+            if (values.Max() == num2) bikelist = bikelist.OrderByDescending(b => (b.Looks)).ToList();
+            if (values.Max() == num3) bikelist = bikelist.OrderByDescending(b => (b.TopSpeed)).ToList();
+            if (values.Max() == num4) bikelist = bikelist.OrderByDescending(b => (b.Practicality)).ToList();
+            if (values.Max() == num5) bikelist = bikelist.OrderByDescending(b => (b.Reliability)).ToList();
+            if (values.Max() == num6) bikelist = bikelist.OrderBy(b => (b.MSRP)).ToList();
+        }
+    }
+
+    private void BikeCountCheck()
+    {
+        int i = 0;
+        int sub = 1;
+        while (bikelist.Count < MinCount)
+        {
+            Reset();
+            HeightFilter(num7 * 12 + num8);
+            CategoryFilter();
+            ExpFilter(num9);
+            if(MinCount > bikelist.Count)
+            {
+                Snackbar.Add("Only "+ bikelist.Count+" Bikes Found In This Category", Severity.Error);
+                IsQuizDone = false;
+                break;
+            }
+            Reset();
+            if (num2 - sub > 1)
+            {
+                LooksFilter(num2 - sub);
+            }
+            else LooksFilter(num2 - sub + 1);
+
+            if (num5 - sub > 0 && i > 0)
+            {
+                ReliableFilter(num5 - sub);
+            }
+            else ReliableFilter(num5 - sub + 1);
+
+            if (num4 - sub > 0 && i > 1)
+            {
+                PracticalFilter(num4 - sub);
+            }
+            else PracticalFilter(num4 - sub + 1);
+
+            if (num6 - sub > 0 && i > 2)
+            {
+                BudgetFilter(num6 - sub);
+            }
+            else BudgetFilter(num6 - sub + 1);
+
+            if (num1 - sub > 0 && i > 3)
+            {
+                ComfortFilter(num1 - sub);
+            }
+            else ComfortFilter(num1 - sub + 1);
+
+            if (num3 - sub > 0 && i > 4)
+            {
+                SpeedFilter(num3 - sub);
+            }
+            else SpeedFilter(num3 - sub + 1);
+
+            HeightFilter(num7 * 12 + num8);
+            CategoryFilter();
+            ExpFilter(num9);
+            i++;
+            if (i == 6)
+            {
+                sub++;
+                i = 0;
+            }
+        }
+    }
+
+    private void FilterAll()
+    {
+        ComfortFilter(num1);
+        LooksFilter(num2);
+        SpeedFilter(num3);
+        PracticalFilter(num4);
+        ReliableFilter(num5);
+        BudgetFilter(num6);
+        HeightFilter(num7 * 12 + num8);
+        CategoryFilter();
+        ExpFilter(num9);
+    }
+
+    private int GiveRank()
+    {
+        Rank++;
+        return Rank;
+    }
+
+    private bool BodyStyleCheck()
+    {
+        if (_isDualSport == true) return true;
+        if (_isCruiser == true) return true;
+        if (_isNaked == true) return true;
+        if (_isSport == true) return true;
+        if (_isAdventure == true) return true;
+        return false;
+    }
+}

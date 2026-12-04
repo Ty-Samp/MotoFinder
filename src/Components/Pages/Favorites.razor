@@ -1,0 +1,97 @@
+﻿@page "/Favorites"
+
+@using MyApplication.Components.Misc
+
+<PageTitle>Favorites</PageTitle>
+
+@foreach (BikeData.Motorcycle bike in allBikes)
+{
+    if(bike.Favorite == true)
+    {
+        <MudStack Row=true>
+            <MudText Typo="Typo.h4">@bike.Model</MudText>
+            <MudTooltip Text="Inspect">
+                <MudIconButton Icon="@Icons.Material.Filled.Search" OnClick="() => Inspect(bike)" />
+            </MudTooltip>
+            <MudTooltip Text="Favorite">
+                <MudToggleIconButton Toggled="@bike.Favorite"
+                Color="Color.Warning"
+                Icon="@Icons.Material.Filled.StarOutline"
+                ToggledIcon="@Icons.Material.Filled.Star"
+                @onclick="@(async (args) =>
+                        {
+                            bikeData.ToggleFav(bike);
+                            Snackbar.Add($"{bike.Model} {(bike.Favorite ? "added to favorites" : "removed from favorites")}", Severity.Info);
+                            await InvokeAsync(StateHasChanged);
+                            FavCount--;
+                        })" />
+            </MudTooltip>
+        </MudStack>
+
+        <MudImage Src="@bike.ImageLink" Fluid="true" Width=600 />
+
+        <MudGrid>
+            <MudItem xs="3">
+                <MudPaper Class="d-flex flex-column align-center justify-center mud-width-full py-8">
+                    <div class="mb-1">Top Speed</div>
+                    <div>@bike.TopSpeed mph</div>
+                </MudPaper>
+            </MudItem>
+            <MudItem xs="3">
+                <MudPaper Class="d-flex flex-column align-center justify-center mud-width-full py-8">
+                    <div class="mb-1">Price</div>
+                    <div>@((bike.MSRP).ToString("C0", CultureInfo.GetCultureInfo("en-US")))</div>
+                </MudPaper>
+            </MudItem>
+            <MudItem xs="3">
+                <MudPaper Class="d-flex flex-column align-center justify-center mud-width-full py-8">
+                    <div class="mb-1">Horsepower</div>
+                    <div>@bike.HorsePower</div>
+                </MudPaper>
+            </MudItem>
+            <MudItem xs="3">
+                <MudPaper Class="d-flex flex-column align-center justify-center mud-width-full py-8">
+                    <div class="mb-1">Torque</div>
+                    <div>@bike.Torque ftlbs</div>
+                </MudPaper>
+            </MudItem>
+        </MudGrid>
+        FavCount++;
+    }
+}
+@if (FavCount < 1)
+{
+    <MudText>
+        No Favorite Bikes Found
+    </MudText>
+    <MudText>
+        Click The Star Next to a Bike to Save It Here
+    </MudText>
+}
+
+@code {
+    int FavCount = 0;
+    private List<BikeData.Motorcycle> allBikes = new();
+
+    protected override void OnInitialized()
+    {
+        allBikes = bikeData.ReadAllBikes();
+    }
+
+    private async Task Inspect(BikeData.Motorcycle Bike)
+    {
+        var parameters = new DialogParameters
+        {
+            { "bike", Bike }
+        };
+
+        var options = new DialogOptions
+            {
+                MaxWidth = MaxWidth.Medium,
+                FullWidth = true,
+                CloseButton = true
+            };
+
+        var dialog = await Dialog.ShowAsync<Inspect>("Inspect", parameters, options);
+    }
+}

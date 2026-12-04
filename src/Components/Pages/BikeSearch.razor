@@ -1,0 +1,38 @@
+﻿@page "/BikeSearch"
+
+
+
+<PageTitle>Bike Search</PageTitle>
+
+<MudText Typo="Typo.h3" GutterBottom="true">Bike Search</MudText>
+
+<MudSelect TextChanged="@ImageFinder" T="string" Label="Choose a Model" @bind-Value="Bike" >
+    @foreach (var Model in model)
+    {
+        <MudSelectItem T="string" Value="@Model">@Model</MudSelectItem>
+    }
+</MudSelect>
+
+<MudText Class="mb-10"></MudText>
+
+<MudImage Src=@Image1 Fluid="true" Width="600"></MudImage>
+
+
+    @code {
+    private string Bike = "Nothing selected";
+    private IEnumerable<string> _options = new HashSet<string> { "MT09" };
+    string[] model = { "MT09", "R1", "z900", "zx10r", "CB1000R", "CBR1000R", "Duke 890r", "1390 Super Duke" };
+    string Image1 = "";
+
+    private void ImageFinder()
+    {
+        if (Bike == model[0]) { Image1 = "https://www.motorrad-bilder.at/slideshows/291/022649/2024_YAM_MT09DX_EU_BWM2_STU_005_03.jpg"; }
+		if (Bike == model[1]) { Image1 = "https://www.mcnews.com.au/wp-content/uploads/2023/11/2024-Yamaha-YZF-R1-12.jpg"; }
+		if (Bike == model[2]) { Image1 = "https://cdn.dealerspike.com/imglib/v1/800x600/imglib/trimsdb/19786751-9964371-122367441.jpg"; }
+		if (Bike == model[3]) { Image1 = "https://content2.kawasaki.com/ContentStorage/KMC/Products/9330/854af761-dfdb-4e7c-816b-e551f6ff3633.png?w=767"; }
+		if (Bike == model[4]) { Image1 = "https://cdn.dealerspike.com/imglib/v1/800x600/imglib/Assets/Inventory/A4/3B/A43B5E65-050C-4BCD-9231-A54BDB1FC848.jpg"; }
+		if (Bike == model[5]) { Image1 = "https://www.slashgear.com/img/gallery/honda-cbr1000rr-r-fireblade-sp-review-turns-every-road-into-a-track/l-intro-1695055262.jpg"; }
+		if (Bike == model[6]) { Image1 = "https://www.cycleworld.com/resizer/G1kumn-95Ds0ekSrmtszNe1L6Qw=/arc-photo-octane/arc3-prod/public/43HITIBKPZHBBGZWCWSE2AD2XQ.jpg"; }
+		if (Bike == model[7]) { Image1 = "https://cdn.dealerspike.com/imglib/v1/800x600/imglib/trimsdb/21919371-10608351-132773551.jpg"; }
+    }
+}

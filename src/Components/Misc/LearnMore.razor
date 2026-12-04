@@ -1,0 +1,183 @@
+﻿@using System.Globalization
+@inject IDialogService DialogService
+
+@namespace MyApplication.Components.Misc
+
+<MudPaper Style="width: 100%; height:100%;" >
+    <MudStepper @bind-ActiveIndex="_index" CompletedStepColor="Color.Success" CurrentStepColor="Color.Primary" NavClass="border-b mud-border-lines-default" StepClass="pt-4">
+        <LabelTemplate>
+            @if (context.IsActive)
+            {
+                <MudIcon Icon="@Icons.Material.Filled.SportsMotorsports" Style="color: white;"></MudIcon>
+            }
+        </LabelTemplate>
+        <ChildContent>
+            <MudStep Title="Dual Purpose">
+                <MudStack Row="true" Justify="Justify.Center" Spacing="2">
+                    <MudCard>
+                        <img src="https://powersports.honda.com/motorcycle/dual-sport/crf300l/-/media/products/family/crf300l/trim-hero/gallery/crf300l/2025/red/2025-crf300l-red-gallery-01.png"
+                             style="height:200px; width:100%; object-fit:contain; display:block;" />
+                    </MudCard>
+                    <MudStack>
+                        <MudStack Row="true"><MudIcon Style="color: green;" Icon="@Icons.Material.Filled.CheckCircle" /> <MudText Typo="Typo.h6">Light Weight</MudText></MudStack>
+                        <MudStack Row="true"><MudIcon Style="color: green;" Icon="@Icons.Material.Filled.CheckCircle" /> <MudText Typo="Typo.h6">Versatile</MudText></MudStack>
+                        <MudStack Row="true"><MudIcon Style="color: green;" Icon="@Icons.Material.Filled.CheckCircle" /> <MudText Typo="Typo.h6">Fuel Efficient</MudText></MudStack>
+                    </MudStack>
+                    <MudStack>
+                        <MudStack Row="true"><MudIcon Style="color: red;" Icon="@Icons.Material.Filled.Cancel" /> <MudText Typo="Typo.h6">Low Fuel Capacity</MudText></MudStack>
+                        <MudStack Row="true"><MudIcon Style="color: red;" Icon="@Icons.Material.Filled.Cancel" /> <MudText Typo="Typo.h6">Low Top End Power</MudText></MudStack>
+                    </MudStack>
+                </MudStack>
+                <MudText Typo="Typo.body1">
+                    A Dual Purpose motorcycle is designed to perform well both on paved roads and off-road trails.
+                    It combines features of dirt bikes—such as durable suspension and rugged tires—with the comfort and equipment needed for street riding, including lights, mirrors, and signals.
+                    This makes it a versatile option for riders who want one bike capable of daily commuting, adventure riding, and light trail exploration.
+                    Dual Purpose motorcycles are known for their upright riding position, lightweight build, and ability to handle a variety of terrains with ease.
+                </MudText>
+            </MudStep>
+            <MudStep Title="Cruiser">
+                <MudStack Row="true" Justify="Justify.Center" Spacing="2">
+                    <MudCard>
+                        <img src="https://dcdws.blob.core.windows.net/dws-2209769-8388-media/2019/11/Motorcycle-PNG-Free-Download.png"
+                             style="height:200px; width:100%; object-fit:contain; display:block;" />
+                    </MudCard>
+                    <MudStack>
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                            <MudIcon Style="color: green;" Icon="@Icons.Material.Filled.CheckCircle" />
+                            <MudText Typo="Typo.h6">Comfortable Riding Position</MudText>
+                        </MudStack>
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                            <MudIcon Style="color: green;" Icon="@Icons.Material.Filled.CheckCircle" />
+                            <MudText Typo="Typo.h6">Strong Low-End Torque</MudText>
+                        </MudStack>
+                    </MudStack>
+                    <MudStack>
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                            <MudIcon Style="color: red;" Icon="@Icons.Material.Filled.Cancel" />
+                            <MudText Typo="Typo.h6">Heavier Weight</MudText>
+                        </MudStack>
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                            <MudIcon Style="color: red;" Icon="@Icons.Material.Filled.Cancel" />
+                            <MudText Typo="Typo.h6">Less Agile</MudText>
+                        </MudStack>
+                    </MudStack>
+                </MudStack>
+                <MudText Typo="Typo.body1" Class="mt-4">
+                    Cruiser motorcycles emphasize rider comfort and classic aesthetics, often featuring low seat heights and relaxed ergonomics.
+                    They deliver strong low-end torque ideal for smooth, easy riding at lower speeds.
+                    While cruisers offer a timeless style and comfortable ride, their heavier weight and less nimble handling make them less suited for aggressive or technical riding.
+                </MudText>
+            </MudStep>
+            <MudStep Title="Naked Bike">
+                <MudStack Row="true" Justify="Justify.Center" Spacing="2">
+                    <MudCard>
+                        <img src="https://wlassets.aprilia.com/wlassets/aprilia/master/Range/Tuono_457/family-page/2025/tab/Aprilia_Tuono457_Tab_900x675_Intera_1/original/Aprilia_Tuono457_Tab_900x675_Intera_1.png?1741689921334"
+                             style="height:200px; width:100%; object-fit:contain; display:block;" />
+                    </MudCard>
+                    <MudStack>
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                            <MudIcon Style="color: green;" Icon="@Icons.Material.Filled.CheckCircle" />
+                            <MudText Typo="Typo.h6">Lightweight and Agile</MudText>
+                        </MudStack>
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                            <MudIcon Style="color: green;" Icon="@Icons.Material.Filled.CheckCircle" />
+                            <MudText Typo="Typo.h6">Price to Preformance Ratio</MudText>
+                        </MudStack>
+                    </MudStack>
+                    <MudStack>
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                            <MudIcon Style="color: red;" Icon="@Icons.Material.Filled.Cancel" />
+                            <MudText Typo="Typo.h6">Minimal Wind Protection</MudText>
+                        </MudStack>
+                    </MudStack>
+                </MudStack>
+                <MudText Typo="Typo.body1" Class="mt-4">
+                    Naked bikes feature a minimalist, stripped-down design exposing much of the engine and frame, giving them a raw and aggressive look.
+                    They are lightweight and agile, delivering responsive handling and versatile performance for both city riding and spirited backroad fun.
+                    However, they offer limited wind protection and can be less comfortable on longer journeys compared to fully faired motorcycles.
+                </MudText>
+            </MudStep>
+            <MudStep Title="Sport Bike">
+                <MudStack Row="true" Justify="Justify.Center" Spacing="2">
+                    <MudCard>
+                        <img src="https://content2.kawasaki.com/ContentStorage/KMC/Products/9521/c6d4151c-c4e8-4ad9-a6ac-78ac681002c7.png?w=767"
+                             style="height:200px; width:100%; object-fit:contain; display:block;" />
+                    </MudCard>
+                    <MudStack>
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                            <MudIcon Style="color: green;" Icon="@Icons.Material.Filled.CheckCircle" />
+                            <MudText Typo="Typo.h6">High Performance</MudText>
+                        </MudStack>
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                            <MudIcon Style="color: green;" Icon="@Icons.Material.Filled.CheckCircle" />
+                            <MudText Typo="Typo.h6">Sharp Looks</MudText>
+                        </MudStack>
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                            <MudIcon Style="color: green;" Icon="@Icons.Material.Filled.CheckCircle" />
+                            <MudText Typo="Typo.h6">Advanced Technology</MudText>
+                        </MudStack>
+                    </MudStack>
+                    <MudStack>
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                            <MudIcon Style="color: red;" Icon="@Icons.Material.Filled.Cancel" />
+                            <MudText Typo="Typo.h6">Uncomfortable for Long Rides</MudText>
+                        </MudStack>
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                            <MudIcon Style="color: red;" Icon="@Icons.Material.Filled.Cancel" />
+                            <MudText Typo="Typo.h6">Less Beginner Friendly</MudText>
+                        </MudStack>
+                    </MudStack>
+                </MudStack>
+                <MudText Typo="Typo.body1" Class="mt-4">
+                    Sport bikes are built for speed, precision, and aggressive performance.
+                    With aerodynamic fairings, powerful engines, and cutting-edge electronics, they are designed for maximum efficiency at high speeds and sharp cornering.
+                    These bikes excel on twisty roads and racetracks, but their aggressive riding position and stiffer suspension can make them less comfortable for casual or long-distance riding.
+                </MudText>
+            </MudStep>
+            <MudStep Title="Adventure Bike">
+                <MudStack Row="true" Justify="Justify.Center" Spacing="2">
+                    <MudCard>
+                        <img src="https://powersports.honda.com/motorcycle/adventure/africa-twin/-/media/products/family/africa-twin/trims/trim-main/africa-twin-adventure-sports-es-dct/2025/2025-africa-twin-adventure-sports-es-dct-pearl_white-1505x923.png?imwidth=1024"
+                             style="height:200px; width:100%; object-fit:contain; display:block;" />
+                    </MudCard>
+                    <MudStack>
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                            <MudIcon Style="color: green;" Icon="@Icons.Material.Filled.CheckCircle" />
+                            <MudText Typo="Typo.h6">Handles On and Off-Road</MudText>
+                        </MudStack>
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                            <MudIcon Style="color: green;" Icon="@Icons.Material.Filled.CheckCircle" />
+                            <MudText Typo="Typo.h6">Comfortable Ergonomics</MudText>
+                        </MudStack>
+                    </MudStack>
+                    <MudStack>
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                            <MudIcon Style="color: red;" Icon="@Icons.Material.Filled.Cancel" />
+                            <MudText Typo="Typo.h6">Tall Seat Height</MudText>
+                        </MudStack>
+                        <MudStack Row="true" AlignItems="AlignItems.Center" Spacing="1">
+                            <MudIcon Style="color: red;" Icon="@Icons.Material.Filled.Cancel" />
+                            <MudText Typo="Typo.h6">Can Be Heavy</MudText>
+                        </MudStack>
+                    </MudStack>
+                </MudStack>
+                <MudText Typo="Typo.body1" Class="mt-4">
+                    Adventure bikes are built for riders who want to explore far beyond the pavement.
+                    Designed to handle long-distance touring, rough trails, and everything in between, they feature upright ergonomics, large fuel tanks, and advanced electronics.
+                    While incredibly versatile and comfortable for extended rides, their taller stature and heavier build can be intimidating for newer or shorter riders.
+                </MudText>
+            </MudStep>
+        </ChildContent>
+        <ActionContent Context="stepper">
+            <div style="display:flex; width: 100%; justify-content: space-between;">
+                <MudIconButton OnClick="@(() => stepper.PreviousStepAsync())" Icon="@Icons.Material.Filled.ArrowBack" Color="Color.Secondary" Disabled="@(_index <= 0)" />
+                <MudIconButton OnClick="@(() => stepper.NextStepAsync())" Icon="@Icons.Material.Filled.ArrowForward" Color="Color.Secondary" Disabled="@(_index >= 4)" />
+            </div>
+        </ActionContent>
+    </MudStepper>
+</MudPaper>
+
+@code {
+    private int _index = 0;
+    private bool _completed;
+}

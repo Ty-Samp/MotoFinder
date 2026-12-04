@@ -1,0 +1,62 @@
+﻿@page "/BikeLibrary2.0"
+
+
+<PageTitle>Bike Library 2.0</PageTitle>
+
+<MudText Typo="Typo.h2" GutterBottom="true">Bike Library 2.0</MudText>
+<MudText GutterBottom="true" Class="mb-10">Click and Swipe Mouse Left or Right to View Different Bikes!</MudText>
+
+<MudSwipeArea OnSwipeEnd="direction" Style="width: 100%; height: 650px">
+    <MudText Typo="@Typo.body1">@Model[SpotCheck] @(SpotCheck+1)/8</MudText>
+    <MudImage Src=@Image Style="height: 600px"></MudImage>
+</MudSwipeArea>
+
+<MudGrid>
+    <MudItem xs=3>
+        <MudPaper Class="d-flex justify-center py-8">Top Speed(mph): @Specs[SpotCheck*3]</MudPaper>
+    </MudItem>
+    <MudItem xs=3>
+        <MudPaper Class="d-flex justify-center py-8">Price(usd): $@Price[SpotCheck]</MudPaper>
+    </MudItem>
+    <MudItem xs=3>
+        <MudPaper Class="d-flex justify-center py-8">Horse Power: @Specs[SpotCheck*3+1]</MudPaper>
+    </MudItem>
+    <MudItem xs=3>
+        <MudPaper Class="mr-30 d-flex justify-center py-8">Torque(ft lbs): @Specs[SpotCheck * 3 + 2]</MudPaper>
+    </MudItem>
+</MudGrid>
+
+@code {
+    string[] Model = { "MT09", "R1", "z900", "zx10r", "CB1000R", "CBR1000R", "Duke 890r", "1390 Super Duke" };
+    string Image = "https://www.motorrad-bilder.at/slideshows/291/022649/2024_YAM_MT09DX_EU_BWM2_STU_005_03.jpg";
+    //Top Speed, Horse Power, Torque,...
+    int[] Specs = { 145, 117, 69, 186, 200, 84, 157, 125, 73, 186, 200, 84, 150, 143, 77, 186, 216, 83, 150, 121, 73, 155, 188, 107 };
+    int[] Price = { 10600, 18400, 9400, 17900, 13000, 16700, 12400, 21500 };
+    int SpotCheck = 0;
+
+    private SwipeDirection Direction;
+
+    private void direction(SwipeEventArgs e)
+    {
+        if (e.SwipeDirection == SwipeDirection.LeftToRight && SpotCheck != 0)
+        {
+            SpotCheck--;
+        }
+        if (e.SwipeDirection == SwipeDirection.RightToLeft && SpotCheck != 7)
+        {
+            SpotCheck++;
+        }
+        if (SpotCheck == 0) { Image = "https://www.motorrad-bilder.at/slideshows/291/022649/2024_YAM_MT09DX_EU_BWM2_STU_005_03.jpg"; }
+        if (SpotCheck == 1) { Image = "https://www.mcnews.com.au/wp-content/uploads/2023/11/2024-Yamaha-YZF-R1-12.jpg"; }
+        if (SpotCheck == 2) { Image = "https://cdn.dealerspike.com/imglib/v1/800x600/imglib/trimsdb/19786751-9964371-122367441.jpg"; }
+        if (SpotCheck == 3) { Image = "https://content2.kawasaki.com/ContentStorage/KMC/Products/9330/854af761-dfdb-4e7c-816b-e551f6ff3633.png?w=767"; }
+        if (SpotCheck == 4) { Image = "https://cdn.dealerspike.com/imglib/v1/800x600/imglib/Assets/Inventory/A4/3B/A43B5E65-050C-4BCD-9231-A54BDB1FC848.jpg"; }
+        if (SpotCheck == 5) { Image = "https://www.slashgear.com/img/gallery/honda-cbr1000rr-r-fireblade-sp-review-turns-every-road-into-a-track/l-intro-1695055262.jpg"; }
+        if (SpotCheck == 6) { Image = "https://www.cycleworld.com/resizer/G1kumn-95Ds0ekSrmtszNe1L6Qw=/arc-photo-octane/arc3-prod/public/43HITIBKPZHBBGZWCWSE2AD2XQ.jpg"; }
+        if (SpotCheck == 7) { Image = "https://cdn.dealerspike.com/imglib/v1/800x600/imglib/trimsdb/21919371-10608351-132773551.jpg"; }
+    }
+
+
+
+
+}

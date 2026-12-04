@@ -1,0 +1,239 @@
+﻿@page "/BikeSearch4.0"
+
+@using MyApplication.Components.Misc
+
+<PageTitle>Bike Library 4.0</PageTitle>
+
+<MudTable Items="allBikes" FixedHeader="true" Hover="true" Bordered="true" Striped="true" Height="780px" Filter="new Func<BikeData.Motorcycle,bool>(FilterFunc1)" Dense="true">
+    <ToolBarContent>
+        <MudText Typo="Typo.h4">Bike Library 4.0</MudText>
+        <MudSpacer />
+        <MudText Typo="Typo.h6">Click Lables To Sort By Them</MudText>
+        <MudSpacer />
+        <MudButton Size="Size.Large" Color="Color.Secondary" Variant="Variant.Filled" @onclick="Compare">
+            @if (Bike1 != null)
+            {
+                <span>@Bike1.Model</span>
+            }
+
+            <span>&nbsp;VS&nbsp;</span>
+
+            @if (Bike2 != null)
+            {
+                <span>@Bike2.Model</span>
+            }
+        </MudButton>
+
+        <MudSpacer />
+        <MudTextField @bind-Value="searchString1" Placeholder="Search" Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search" IconSize="Size.Medium" Class="mt-0"></MudTextField>
+    </ToolBarContent>
+
+    <HeaderContent>
+        <MudTh><MudButton Variant="Variant.Text" @onclick="SortByMake">Make</MudButton></MudTh>
+        <MudTh><MudButton Variant="Variant.Text" @onclick="SortByModel">Model</MudButton></MudTh>
+        <MudTh><MudButton Variant="Variant.Text" @onclick="SortByMSRP">MSRP (USD)</MudButton></MudTh>
+        <MudTh><MudButton Variant="Variant.Text" @onclick="SortByTopSpeed">Top Speed (mph)</MudButton></MudTh>
+        <MudTh><MudButton Variant="Variant.Text" @onclick="SortByHorsePower">Horse Power</MudButton></MudTh>
+        <MudTh><MudButton Variant="Variant.Text" @onclick="SortByTorque">Torque (ftlbs)</MudButton></MudTh>
+        <MudTh><MudButton Variant="Variant.Text" @onclick="SortByCC">CC</MudButton></MudTh>
+        <MudTh><MudButton Variant="Variant.Text" @onclick="SortByWeight">Weight (lbs)</MudButton></MudTh>
+        <MudTh>Image</MudTh>
+        <MudTh><MudButton Variant="Variant.Text" @onclick="SortByFavorites">Favorites</MudButton></MudTh>
+    </HeaderContent>
+
+    <RowTemplate>
+        <MudTd>@context.Make</MudTd>
+        <MudTd>@context.Model</MudTd>
+        <MudTd>@((context.MSRP).ToString("C0", CultureInfo.GetCultureInfo("en-US")))</MudTd>
+        <MudTd>@context.TopSpeed</MudTd>
+        <MudTd>@context.HorsePower</MudTd>
+        <MudTd>@context.Torque</MudTd>
+        <MudTd>@context.CC</MudTd>
+        <MudTd>@context.Weight</MudTd>
+        <MudTd><MudImage Src="@context.ImageLink" Alt="Bike Image" Width="150" /></MudTd>
+        <MudStack>
+            <MudTooltip Text="Inspect">
+                <MudIconButton Icon="@Icons.Material.Filled.Search" OnClick="() => Inspect(context)" />
+            </MudTooltip>
+            <MudTooltip Text="Compare">
+                <MudToggleIconButton Toggled="context.Compare"
+                Icon="@Icons.Material.Filled.Circle"
+                Color="@Color.Error"
+                ToggledIcon="@Icons.Material.Filled.CheckCircle"
+                ToggledColor="@Color.Success"
+                @onclick="@(() => CompareSelect(context))" />
+                <MudTooltip Text="Favorite">
+                    <MudToggleIconButton Toggled="context.Favorite"
+                                         Color="Color.Warning"
+                                         Icon="@Icons.Material.Filled.StarOutline"
+                                         ToggledIcon="@Icons.Material.Filled.Star"
+                                         @onclick="@(async (args) =>
+                        {
+                            bikeData.ToggleFav(context);
+                            Snackbar.Add($"{context.Model} {(context.Favorite ? "added to favorites" : "removed from favorites")}", Severity.Info);
+                            await InvokeAsync(StateHasChanged);
+                        })" />
+                </MudTooltip>
+            </MudTooltip>
+        </MudStack>
+    </RowTemplate>
+</MudTable>
+
+
+
+
+@code {
+    private List<BikeData.Motorcycle> allBikes = new();
+    private string searchString1 = "";
+    BikeData.Motorcycle Bike1;
+    BikeData.Motorcycle Bike2;
+    bool CompareCheck = false;
+    int CompareCount = 0;
+
+    // Tracks sorting direction: true = ascending, false = descending
+    private Dictionary<string, bool> sortDirections = new();
+
+    protected override void OnInitialized()
+    {
+        allBikes = bikeData.ReadAllBikes();
+    }
+
+    private bool FilterFunc1(BikeData.Motorcycle bike) => FilterFunc(bike, searchString1);
+
+    private bool FilterFunc(BikeData.Motorcycle bike, string searchString)
+    {
+        if (string.IsNullOrWhiteSpace(searchString))
+            return true;
+
+        return bike.Make.Contains(searchString, StringComparison.OrdinalIgnoreCase) ||
+               bike.Model.Contains(searchString, StringComparison.OrdinalIgnoreCase);
+    }
+
+    // Generic toggle sort
+    private void ToggleSort<TKey>(string key, Func<BikeData.Motorcycle, TKey> selector)
+    {
+        if (!sortDirections.ContainsKey(key))
+            sortDirections[key] = true; // start with ascending
+
+        bool ascending = sortDirections[key];
+        sortDirections[key] = !ascending; // flip for next click
+
+        allBikes = ascending
+            ? allBikes.OrderBy(selector).ToList()
+            : allBikes.OrderByDescending(selector).ToList();
+    }
+
+    // Column sort handlers
+    private void SortByMake() => ToggleSort("Make", b => b.Make);
+    private void SortByModel() => ToggleSort("Model", b => b.Model);
+    private void SortByHorsePower() => ToggleSort("HorsePower", b => b.HorsePower);
+    private void SortByTorque() => ToggleSort("Torque", b => b.Torque);
+    private void SortByCC() => ToggleSort("CC", b => b.CC);
+    private void SortByCylinders() => ToggleSort("Cylinders", b => b.Cylinders);
+    private void SortByTopSpeed() => ToggleSort("TopSpeed", b => b.TopSpeed);
+    private void SortByWeight() => ToggleSort("Weight", b => b.Weight);
+    private void SortByMSRP() => ToggleSort("MSRP", b => b.MSRP);
+    private void SortByFavorites() => ToggleSort("Favorites", b => !b.Favorite);
+
+
+
+    //Inspect Dialoge
+    private async Task Inspect(BikeData.Motorcycle Bike)
+    {
+        var parameters = new DialogParameters
+        {
+            { "bike", Bike }
+        };
+
+        var options = new DialogOptions
+            {
+                MaxWidth = MaxWidth.Medium,
+                FullWidth = true,
+                CloseButton = true
+            };
+
+        var dialog = await Dialog.ShowAsync<Inspect>("Inspect", parameters, options);
+    }
+
+    private async Task Compare()
+    {
+        if (CompareCount == 2)
+        {
+            var parameters = new DialogParameters
+            {
+                { "bike1", Bike1 },
+                { "bike2", Bike2 }
+
+            };
+
+            var options = new DialogOptions
+                {
+                    MaxWidth = MaxWidth.Medium,
+                    FullWidth = true,
+                    CloseButton = true
+                };
+
+            var dialog = await Dialog.ShowAsync<Compare>("Compare", parameters, options);
+        }
+        else Snackbar.Add(CompareCount + "/2 Bikes Selected", Severity.Error);
+
+    }
+
+    private void CompareSelect(BikeData.Motorcycle bike)
+    {
+        if (!bike.Compare)
+        {
+            if (Bike1 == null)
+            {
+                Bike1 = bike;
+                bike.Compare = true;
+                CompareCount++;
+            }
+            else if (Bike2 == null)
+            {
+                Bike2 = bike;
+                bike.Compare = true;
+                CompareCount++;
+            }
+            else if (!CompareCheck)
+            {
+                // Replace Bike1 with new bike
+                if (Bike1 != null)
+                    Bike1.Compare = false;
+
+                Bike1 = bike;
+                bike.Compare = true;
+                CompareCheck = true;
+            }
+            else
+            {
+                // Replace Bike2 with new bike
+                if (Bike2 != null)
+                    Bike2.Compare = false;
+
+                Bike2 = bike;
+                bike.Compare = true;
+                CompareCheck = false;
+            }
+        }
+        else
+        {
+            // Deselect bike
+            bike.Compare = false;
+            CompareCount--;
+
+            // Clear references if this bike is assigned
+            if (Bike1 == bike)
+                Bike1 = null;
+            else if (Bike2 == bike)
+                Bike2 = null;
+        }
+    }
+
+
+    private void Favorite(BikeData.Motorcycle Bike)
+    {
+        Bike.Favorite = !Bike.Favorite;
+    }
+}
+

@@ -1,0 +1,301 @@
+﻿@using System.Globalization
+@inject IDialogService DialogService
+
+@namespace MyApplication.Components.Misc
+
+<MudStack Row="true">
+    <MudCard Style="max-width: 600px;">
+        <MudCardMedia Image="@bike1.ImageLink" Height="300" Style="object-fit: contain;" />
+        <MudCardContent>
+            <MudText Typo="Typo.h5" GutterBottom="true">@bike1.Make @bike1.Model</MudText>
+            <MudGrid>
+                <!-- Price top-left -->
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike1.MSRP < bike2.MSRP
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike1.MSRP > bike2.MSRP
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>MSRP: <b>@(bike1.MSRP.ToString("C0", CultureInfo.GetCultureInfo("en-US")))</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <!-- All 1-5 ratings grouped -->
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike1.Comfort > bike2.Comfort
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike1.Comfort < bike2.Comfort
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>Comfort: <b>@bike1.Comfort/5</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike1.Practicality > bike2.Practicality
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike1.Practicality < bike2.Practicality
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>Practicality: <b>@bike1.Practicality/5</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike1.Reliability > bike2.Reliability
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike1.Reliability < bike2.Reliability
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>Reliability: <b>@bike1.Reliability/5</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike1.Electronics > bike2.Electronics
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike1.Electronics < bike2.Electronics
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>Electronics: <b>@bike1.Electronics/5</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <!-- Other stats with colors -->
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike1.TopSpeed > bike2.TopSpeed
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike1.TopSpeed < bike2.TopSpeed
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>Top Speed: <b>@bike1.TopSpeed mph</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike1.HorsePower > bike2.HorsePower
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike1.HorsePower < bike2.HorsePower
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>Horsepower: <b>@bike1.HorsePower hp</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike1.Torque > bike2.Torque
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike1.Torque < bike2.Torque
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>Torque: <b>@bike1.Torque ft lbs</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike1.AvgMPG > bike2.AvgMPG
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike1.AvgMPG < bike2.AvgMPG
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>MPG: <b>@bike1.AvgMPG</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike1.Weight < bike2.Weight
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike1.Weight > bike2.Weight
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>Weight: <b>@bike1.Weight lbs</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike1.FuelCap > bike2.FuelCap
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike1.FuelCap < bike2.FuelCap
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>Fuel Capacity: <b>@bike1.FuelCap g</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike1.CC > bike2.CC
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike1.CC < bike2.CC
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>CC's: <b>@bike1.CC</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="background-color: #fff9c4; color: black; padding: 8px;">
+                        <MudText>Cylinders: <b>@bike1.Cylinders</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="background-color: #fff9c4; color: black; padding: 8px;">
+                        <MudText>Seat Height: <b>@bike1.SeatHeight in</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+            </MudGrid>
+        </MudCardContent>
+    </MudCard>
+
+    <!-- Second bike -->
+    <MudCard Style="max-width: 600px;">
+        <MudCardMedia Image="@bike2.ImageLink" Height="300" Style="object-fit: contain;" />
+        <MudCardContent>
+            <MudText Typo="Typo.h5" GutterBottom="true">@bike2.Make @bike2.Model</MudText>
+            <MudGrid>
+                <!-- Price top-left -->
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike2.MSRP < bike1.MSRP
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike2.MSRP > bike1.MSRP
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>MSRP: <b>@(bike2.MSRP.ToString("C0", CultureInfo.GetCultureInfo("en-US")))</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <!-- All 1-5 ratings grouped -->
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike2.Comfort > bike1.Comfort
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike2.Comfort < bike1.Comfort
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>Comfort: <b>@bike2.Comfort/5</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike2.Practicality > bike1.Practicality
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike2.Practicality < bike1.Practicality
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>Practicality: <b>@bike2.Practicality/5</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike2.Reliability > bike1.Reliability
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike2.Reliability < bike1.Reliability
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>Reliability: <b>@bike2.Reliability/5</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike2.Electronics > bike1.Electronics
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike2.Electronics < bike1.Electronics
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>Electronics: <b>@bike2.Electronics/5</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <!-- Other stats with colors -->
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike2.TopSpeed > bike1.TopSpeed
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike2.TopSpeed < bike1.TopSpeed
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>Top Speed: <b>@bike2.TopSpeed mph</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike2.HorsePower > bike1.HorsePower
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike2.HorsePower < bike1.HorsePower
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>Horsepower: <b>@bike2.HorsePower hp</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike2.Torque > bike1.Torque
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike2.Torque < bike1.Torque
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>Torque: <b>@bike2.Torque ft lbs</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike2.AvgMPG > bike1.AvgMPG
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike2.AvgMPG < bike1.AvgMPG
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>MPG: <b>@bike2.AvgMPG</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike2.Weight < bike1.Weight
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike2.Weight > bike1.Weight
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>Weight: <b>@bike2.Weight lbs</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike2.FuelCap > bike1.FuelCap
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike2.FuelCap < bike1.FuelCap
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>Fuel Capacity: <b>@bike2.FuelCap g</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="@(bike2.CC > bike1.CC
+                        ? "background-color: #388E3C; color: black; padding: 8px;"
+                        : bike2.CC < bike1.CC
+                            ? "background-color: #f44336; color: black; padding: 8px;"
+                            : "background-color: #fff9c4; color: black; padding: 8px;")">
+                        <MudText>CC's: <b>@bike2.CC</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="background-color: #fff9c4; color: black; padding: 8px;">
+                        <MudText>Cylinders: <b>@bike2.Cylinders</b></MudText>
+                    </MudPaper>
+                </MudItem>
+
+                <MudItem xs="6">
+                    <MudPaper Style="background-color: #fff9c4; color: black; padding: 8px;">
+                        <MudText>Seat Height: <b>@bike2.SeatHeight in</b></MudText>
+                    </MudPaper>
+                </MudItem>
+            </MudGrid>
+        </MudCardContent>
+    </MudCard>
+</MudStack>
+
+@code {
+    [Parameter]
+    public BikeData.Motorcycle bike1 { get; set; }
+    [Parameter]
+    public BikeData.Motorcycle bike2 { get; set; }
+}
