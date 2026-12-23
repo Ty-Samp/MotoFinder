@@ -1,37 +1,57 @@
 # MotoFinder
 
-MotoFinder helps riders narrow down a list of motorcycles. Take a quiz about your riding experience, height, preferred body styles and priorities, then compare two bikes side by side and save your favorites.
+MotoFinder helps riders narrow down **86 motorcycles from 12 manufacturers**. Take a quiz to build a shortlist, compare two bikes side by side, and save your favorites.
 
-Built with C#, .NET 10, Blazor Interactive Server, MudBlazor and ClosedXML.
+Built with **C#**, **.NET 9**, **Blazor Interactive Server**, **MudBlazor**, and **ClosedXML**.
 
-![MotoFinder search results](docs/screenshots/bike-search.png)
+![MotoFinder quiz with body style and riding preference options](docs/screenshots/bike-quiz.png)
+
+## Try it out
+
+1. Open **Bike Search** and type `Ninja`. Click the MSRP column heading to sort the results by price.
+2. Select the circles beside the **Ninja 500** and **Ninja 650**, then click **VS** to compare their horsepower, torque, weight, and seat height.
+3. Star a bike, open **Favorites**, and refresh the page to see your saved selection.
+4. Open **Bike Quiz** and select **Sport** and **Naked**. Enter your height and riding experience, then rate priorities such as comfort, speed, and price to see which bikes match.
 
 ## Run locally
 
-Install the .NET 10 SDK. From the folder containing `MotoFinder.sln`, run
+Install the [.NET 9 SDK](https://dotnet.microsoft.com/download/dotnet/9.0). From the folder containing `MotoFinder.sln`, run the following commands.
 
 ```sh
 dotnet restore
 dotnet run --project src/MotoFinder --launch-profile http
 ```
 
-Open [localhost:5292](http://localhost:5292). You can also open the solution in an IDE with .NET 10 support.
+Open [http://localhost:5292](http://localhost:5292). You can also open `MotoFinder.sln` in Visual Studio with .NET 9 support and press **F5**.
 
-## Try it out
+## Motorcycle data
 
-1. Open **Bike Search** and search for **Alder**. Select a column heading to sort the results.
-2. Select the circles next to two bikes, then click **VS** to compare specifications.
-3. Star a bike and open **Favorites**. Refresh the page to see the saved selection.
-4. Try **Bike Quiz** with several body styles selected and a minimum of one result.
+MotoFinder reads motorcycle specifications, ratings, and image links from an Excel workbook using ClosedXML. The current catalog covers four body styles.
 
-| Bike quiz | Comparison | Favorites |
-| --- | --- | --- |
-| [View quiz](docs/screenshots/bike-quiz.png) | [View comparison](docs/screenshots/bike-comparison.png) | [View favorites](docs/screenshots/favorites.png) |
+| Body style | Motorcycles |
+| --- | ---: |
+| Naked | 32 |
+| Sport | 29 |
+| Cruiser | 18 |
+| Dual sport | 7 |
+| **Total** | **86** |
 
-## Data and limitations
+The quiz also offers **Adventure**, but the current workbook has no adventure bikes. Selecting only that category returns no matches.
 
-The demo contains 20 fictional motorcycles. The quiz uses preference filters and simplified scoring rules. The results do not establish whether a real motorcycle will fit a rider.
+## How it works
 
-The app creates a working Excel file on first use. Favorites are shared by everyone using that instance. This setup is intended for a local demo.
+- **Quiz** filters bikes by body style, height, and experience. If too few models match, it gradually relaxes preference thresholds while keeping those three filters in place.
+- **Search and comparison** let you filter by make or model, sort specifications, and compare two bikes without leaving the results page.
+- **Favorites** are saved in the working Excel file. Everyone using the same file shares the same favorites.
 
-[How the project works](docs/development.md) · [Workbook format and reset instructions](docs/data-sources.md)
+## Limitations
+
+The quiz uses simplified scoring rules. A match is a starting point for research and cannot confirm how a motorcycle will fit you. Motorcycle photos load from external websites and may become unavailable if the links change.
+
+## Screenshots and documentation
+
+The following screenshots show the interface with an earlier sample dataset.
+
+[Bike Search](docs/screenshots/bike-search.png) · [Comparison](docs/screenshots/bike-comparison.png) · [Favorites](docs/screenshots/favorites.png)
+
+[Project structure](docs/development.md) · [Workbook format and reset instructions](docs/data-sources.md)
